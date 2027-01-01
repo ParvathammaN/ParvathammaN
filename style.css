@@ -7,476 +7,188 @@
 
 body {
     min-height: 100vh;
-    font-family: 'Segoe UI', Arial, sans-serif;
+    font-family: Arial, sans-serif;
     color: white;
-    text-align: center;
+    background: linear-gradient(135deg, #190027, #65003d, #17002b);
     overflow-x: hidden;
-    background: linear-gradient(
-        135deg,
-        #090b24,
-        #25133d,
-        #461b49,
-        #160e31
-    );
-    background-size: 300% 300%;
-    animation: backgroundMove 12s ease infinite;
 }
 
-@keyframes backgroundMove {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
+/* BACKGROUND */
 
-.screen {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    min-height: 100vh;
-    padding: 35px 16px 60px;
-}
-
-.hidden {
-    display: none !important;
-}
-
-#stars,
-#petals {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 1;
-}
-
-#fireworks {
+#fireworks,
+#stars {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 3;
 }
 
-.lock-content,
-.celebration-content {
-    width: 100%;
-    max-width: 700px;
-    margin: auto;
+#stars {
+    z-index: 0;
+}
+
+#fireworks {
+    z-index: 1;
+}
+
+/* MAIN CONTAINER */
+
+.container {
     position: relative;
-    z-index: 4;
-}
-
-.moon {
-    font-size: 65px;
-    margin: 5px 0 15px;
-    animation: moonGlow 3s infinite alternate;
-}
-
-@keyframes moonGlow {
-    from { filter: drop-shadow(0 0 5px #fff); }
-    to { filter: drop-shadow(0 0 25px #ff8bc5); }
-}
-
-.small-heading {
-    color: #ffb8db;
-    font-size: 12px;
-    letter-spacing: 4px;
-    margin-bottom: 15px;
+    z-index: 5;
+    width: 100%;
+    min-height: 100vh;
+    padding: 45px 15px;
+    text-align: center;
 }
 
 h1 {
-    color: #ffd4e8;
-    font-size: clamp(38px, 9vw, 65px);
-    text-shadow: 0 0 15px #ff5da8;
+    color: #ffb6d9;
+    font-size: clamp(30px, 6vw, 52px);
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px #ff1493;
 }
 
 .subtitle {
-    font-size: 16px;
-    color: #f7d8eb;
-    margin: 18px auto;
-    line-height: 1.7;
+    margin-bottom: 35px;
+    line-height: 1.6;
 }
 
-.lock-box,
-.surprise-card,
-.letter-card,
-.music-card {
+/* CARDS */
+
+.card {
     width: 100%;
-    margin: 28px auto;
-    padding: 25px 20px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 25px;
-    background: rgba(255, 255, 255, 0.09);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 0 25px rgba(255, 90, 170, 0.13);
-}
-
-.lock-animation {
-    font-size: 55px;
-    margin-bottom: 12px;
-    animation: heartbeat 1.5s infinite;
-}
-
-.lock-box h2,
-.surprise-card h2,
-.letter-card h2,
-.music-card h2 {
-    color: #ffc1df;
-    font-size: 23px;
-    margin: 12px 0;
-}
-
-.lock-box > p,
-.surprise-card > p,
-.letter-card > p,
-.music-card > p {
-    color: #f5dcec;
-    line-height: 1.7;
-    font-size: 14px;
-}
-
-.locked-items {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 22px;
-}
-
-.locked-item {
-    flex: 1;
-    max-width: 190px;
-    padding: 18px 8px;
-    border-radius: 16px;
-    background: rgba(10, 8, 30, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.locked-item span {
-    font-size: 35px;
-}
-
-.locked-item p {
-    font-size: 13px;
-    margin: 8px 0;
-    color: white;
-}
-
-.locked-item small {
-    color: #ffadd6;
-}
-
-.countdown-heading {
-    color: #ffd0e7;
-    font-size: 20px;
-    margin: 35px 0 18px;
-}
-
-.countdown {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-}
-
-.time-box {
-    width: 85px;
-    padding: 15px 5px;
-    border-radius: 15px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 180, 220, 0.35);
-    box-shadow: 0 0 15px rgba(255, 80, 160, 0.12);
-}
-
-.time-box span {
-    display: block;
-    font-size: 30px;
-    font-weight: bold;
-    color: #ffcee7;
-    font-variant-numeric: tabular-nums;
-}
-
-.time-box small {
-    display: block;
-    margin-top: 5px;
-    color: #e8c7e6;
-    font-size: 11px;
-}
-
-.waiting-message {
-    color: #ffc2df;
-    margin: 25px auto;
-    line-height: 1.7;
-    font-size: 14px;
-}
-
-.bottom-hearts {
-    font-size: 25px;
-    margin-top: 20px;
-}
-
-.happy-title {
-    line-height: 1.2;
-    animation: titleGlow 2s infinite alternate;
-}
-
-.happy-title span {
-    display: block;
-    color: #ff9dcc;
-    font-size: 1.15em;
-    margin-top: 8px;
-}
-
-@keyframes titleGlow {
-    from { text-shadow: 0 0 10px #ff5da8; }
-    to { text-shadow: 0 0 30px #ff5da8, 0 0 50px #a855f7; }
-}
-
-.love-message {
     max-width: 550px;
-    margin: 20px auto;
-    color: #ffe0ef;
-    font-size: 16px;
-    line-height: 1.8;
+    margin: 25px auto;
+    padding: 30px 20px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 10;
+    pointer-events: auto;
 }
 
-.celebration-hearts {
-    font-size: 25px;
-    margin: 20px 0;
-    animation: heartbeat 2s infinite;
+.icon {
+    font-size: 65px;
+    margin-bottom: 15px;
 }
 
-@keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.12); }
+.card h2 {
+    margin-bottom: 12px;
 }
 
-.gift-icon,
-.letter-icon,
-.music-note {
-    font-size: 55px;
-    margin: 5px;
+.card p {
+    line-height: 1.7;
+    margin-bottom: 15px;
 }
 
-.gift-icon {
-    animation: giftBounce 2s infinite;
-}
+/* BUTTONS */
 
-@keyframes giftBounce {
-    0%, 100% { transform: translateY(0) rotate(0); }
-    50% { transform: translateY(-9px) rotate(5deg); }
-}
-
-.main-button,
-.music-button {
+button {
     display: inline-block;
+    padding: 13px 25px;
     border: none;
-    border-radius: 50px;
-    padding: 14px 25px;
-    margin-top: 20px;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff1493, #ff69b4);
     color: white;
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
-    background: linear-gradient(90deg, #e83e91, #a855f7);
-    box-shadow: 0 0 20px rgba(255, 90, 170, 0.35);
-    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    z-index: 20;
+    pointer-events: auto;
+    transition: 0.3s;
 }
 
-.main-button:hover,
-.music-button:hover {
-    transform: translateY(-4px) scale(1.03);
-    box-shadow: 0 0 28px rgba(255, 90, 170, 0.7);
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #ff69b4;
 }
 
-.main-button:active,
-.music-button:active {
-    transform: scale(0.97);
+/* HIDE AND SHOW */
+
+.hidden {
+    display: none !important;
 }
 
-.photo-frame {
+/* PHOTO SECTION */
+
+#photoFrame {
     margin-top: 25px;
-    padding: 15px;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.1);
-    animation: photoReveal 1s ease;
+    padding: 20px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 15px;
 }
 
-@keyframes photoReveal {
-    from {
-        opacity: 0;
-        transform: scale(0.7) rotate(-5deg);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1) rotate(0);
-    }
-}
-
-.photo-heading {
-    color: #ffd0e7;
-    font-size: 19px;
-    font-weight: bold;
+#photoFrame h3 {
     margin-bottom: 15px;
+    color: #ffb6d9;
 }
 
-.photo-frame img {
-    display: block;
+#couplePhoto {
     width: 100%;
-    max-height: 430px;
+    max-width: 350px;
+    max-height: 450px;
     object-fit: contain;
     border-radius: 15px;
-    background: rgba(0, 0, 0, 0.2);
+    border: 3px solid #ffb6d9;
+    display: block;
+    margin: auto;
 }
 
-.photo-caption {
-    color: #ffe1ef;
-    margin-top: 15px;
-    line-height: 1.6;
-}
+/* LOVE LETTER */
 
-.love-letter {
+#loveLetter {
     margin-top: 25px;
     padding: 25px 20px;
+    background: #fff0f5;
+    color: #761344;
     border-radius: 15px;
-    color: #54253e;
-    text-align: left;
-    background: linear-gradient(135deg, #fff0f5, #ffe0ed);
-    box-shadow: 0 0 25px rgba(255, 180, 220, 0.3);
-    animation: photoReveal 0.8s ease;
-}
-
-.letter-top {
-    text-align: center;
-    color: #c02b75;
-    font-size: 23px;
-    font-weight: bold;
-    margin-bottom: 25px;
-}
-
-.love-letter p {
-    font-size: 15px;
-    line-height: 1.9;
-    margin: 12px 0;
-}
-
-.letter-ending {
-    color: #c02b75;
-    font-weight: bold;
-    text-align: center;
-    margin-top: 25px !important;
-}
-
-.signature {
-    text-align: right;
-    color: #a42d6c;
-    font-style: italic;
-    font-weight: bold;
-}
-
-.music-button {
-    background: linear-gradient(90deg, #8b5cf6, #ec4899);
-}
-
-.final-message {
-    color: #ffcce4;
-    margin: 35px auto;
     line-height: 1.8;
 }
 
-.star {
-    position: absolute;
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background: white;
-    box-shadow: 0 0 10px white;
-    animation: twinkle 2s infinite alternate;
+#loveLetter h3 {
+    color: #d41470;
+    margin-bottom: 15px;
 }
 
-@keyframes twinkle {
-    from { opacity: 0.2; transform: scale(0.7); }
-    to { opacity: 1; transform: scale(1.5); }
+#loveLetter p {
+    margin-bottom: 15px;
 }
 
-.floating {
-    position: absolute;
-    bottom: -50px;
-    animation: floatUp linear forwards;
-    opacity: 0.8;
+/* FOOTER */
+
+footer {
+    margin-top: 35px;
+    padding-bottom: 20px;
+    color: #ffc4df;
 }
 
-@keyframes floatUp {
-    from {
-        transform: translateY(0) rotate(0);
-        opacity: 0;
-    }
-    15% { opacity: 1; }
-    to {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
+/* MOBILE RESPONSIVE */
 
-@media (max-width: 480px) {
-    .screen {
-        padding: 25px 13px 45px;
+@media (max-width: 600px) {
+
+    .container {
+        padding: 30px 12px;
     }
 
-    .lock-box,
-    .surprise-card,
-    .letter-card,
-    .music-card {
-        padding: 22px 14px;
-        border-radius: 20px;
+    .card {
+        padding: 25px 15px;
     }
 
-    .locked-items {
-        gap: 8px;
+    .icon {
+        font-size: 50px;
     }
 
-    .locked-item {
-        padding: 14px 5px;
-    }
-
-    .locked-item p {
-        font-size: 11px;
-    }
-
-    .countdown {
-        gap: 6px;
-    }
-
-    .time-box {
-        width: 22%;
-        max-width: 78px;
-        padding: 12px 3px;
-    }
-
-    .time-box span {
-        font-size: 24px;
-    }
-
-    .time-box small {
-        font-size: 10px;
-    }
-
-    .main-button,
-    .music-button {
+    button {
         max-width: 100%;
-        padding: 13px 17px;
-        font-size: 13px;
+        padding: 12px 18px;
     }
 
-    .love-message {
-        font-size: 14px;
-    }
-
-    .love-letter {
+    #loveLetter {
         padding: 20px 15px;
     }
-
-    .love-letter p {
-        font-size: 14px;
-    }
 }
-
