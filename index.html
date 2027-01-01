@@ -4,208 +4,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our New Year 2027 Surprise ❤️</title>
+    <title>Happy New Year 2027 ❤️</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
     <canvas id="fireworks"></canvas>
     <div id="stars"></div>
-    <div id="petals"></div>
 
-    <!-- LOCK SCREEN: visible before midnight -->
-    <section id="lockScreen" class="screen">
-        <div class="lock-content">
+    <main class="container">
 
-            <div class="moon">🌙</div>
+        <h1>Happy New Year 2027 ❤️</h1>
+        <p class="subtitle">
+            A new year, beautiful memories and endless love!
+        </p>
 
-            <p class="small-heading">A SPECIAL MESSAGE FOR</p>
+        <!-- GIFT BOX -->
+        <div class="card" id="giftCard">
 
-            <h1>My Love ❤️</h1>
+            <div class="icon">🎁</div>
 
-            <p class="subtitle">
-                My Cutie, I have prepared something beautiful for you...
-            </p>
+            <h2>Your Special Gift</h2>
+            <p>Click the button to discover your surprise!</p>
 
-            <div class="lock-box">
-                <div class="lock-animation">🔐</div>
-                <h2>Your Surprise is Locked!</h2>
-                <p>Two little surprises are waiting for you.</p>
+            <button id="photoButton" type="button">
+                Open Your Gift ❤️
+            </button>
 
-                <div class="locked-items">
-                    <div class="locked-item">
-                        <span>🎁</span>
-                        <p>Our Special Memory</p>
-                        <small>🔒 Locked</small>
-                    </div>
+            <div id="photoFrame" class="hidden">
+                <h3>Our Beautiful Memory ❤️</h3>
 
-                    <div class="locked-item">
-                        <span>💌</span>
-                        <p>My Love Letter</p>
-                        <small>🔒 Locked</small>
-                    </div>
-                </div>
+                <img
+                    id="couplePhoto"
+                    src="https://i.ibb.co/0jPfz8mP/Whats-App-Image-2026-12-31-at-11-14-57-AM.jpg"
+                    alt="Our beautiful memory"
+                >
+
+                <p>Every moment with you is special! 💕</p>
             </div>
-
-            <h2 class="countdown-heading">
-                Until Our New Beginning ✨
-            </h2>
-
-            <div class="countdown">
-                <div class="time-box">
-                    <span id="days">00</span>
-                    <small>Days</small>
-                </div>
-                
-
-                <div class="time-box">
-                    <span id="hours">00</span>
-                    <small>Hours</small>
-                </div>
-
-                <div class="time-box">
-                    <span id="minutes">00</span>
-                    <small>Minutes</small>
-                </div>
-
-                <div class="time-box">
-                    <span id="seconds">00</span>
-                    <small>Seconds</small>
-                </div>
-            </div>
-            
-
-            <p class="waiting-message">
-                Be ready, my love. Your surprise opens at midnight! 💗
-            </p>
-
-            <div class="bottom-hearts">💕 🌹 💕</div>
 
         </div>
-    </section>
 
+        <!-- LOVE LETTER -->
+        <div class="card" id="letterCard">
 
-    <!-- CELEBRATION: hidden until midnight -->
-    <section id="celebration" class="screen hidden">
+            <div class="icon">💌</div>
 
-        <div class="celebration-content">
+            <h2>A Letter For You</h2>
+            <p>There is something special I want to tell you.</p>
 
-            <p class="small-heading">A NEW YEAR, A NEW CHAPTER</p>
+            <button id="letterButton" type="button">
+                Open Love Letter 💖
+            </button>
 
-            <h1 class="happy-title">
-                Happy New Year
-                <span>2027 ❤️</span>
-            </h1>
+            <div id="loveLetter" class="hidden">
 
-            <p class="subtitle">
-                To my favourite person, My Cutie.
-            </p>
-
-            <p class="love-message">
-                You make my life beautiful. I want to make many more
-                memories with you. Every moment with you is special. ❤️
-            </p>
-
-            <div class="celebration-hearts">💗 ✨ 💗 ✨ 💗</div>
-
-            <!-- GIFT SECTION -->
-            <div class="surprise-card">
-                <div class="gift-icon" id="giftIcon">🎁</div>
-
-                <h2>One Special Memory</h2>
+                <h3>My Dear ❤️</h3>
 
                 <p>
-                    I saved a beautiful memory for us.
-                    Open your gift, my love!
+                    As we welcome this beautiful New Year,
+                    I want you to know how special you are to me.
                 </p>
-
-                <button id="photoButton" class="main-button">
-                    🎁 Open Our Special Gift
-                </button>
-
-                <div id="photoFrame" class="photo-frame hidden">
-                    <p class="photo-heading">Our Beautiful Memory ❤️</p>
-
-                    <img
-                        id="couplePhoto"
-                        src="https://i.ibb.co/0jPfz8mP/Whats-App-Image-2026-12-31-at-11-14-57-AM.jpg"
-                        alt="Our beautiful memory"
-                    >
-
-                    <p class="photo-caption">
-                        My favourite person, my favourite memories.
-                        Here's to many more together! 💕
-                    </p>
-                </div>
-            </div>
-
-
-            <!-- LOVE LETTER SECTION -->
-            <div class="letter-card">
-
-                <div class="letter-icon">💌</div>
-
-                <h2>A Letter From My Heart</h2>
 
                 <p>
-                    There are some feelings that are difficult to express
-                    in words. But I want you to know how special you are
-                    to me.
+                    Thank you for being part of my happiness
+                    and my beautiful memories.
                 </p>
 
-                <button id="letterButton" class="main-button">
-                    💌 Open My Love Letter
-                </button>
+                <p>
+                    May this year bring us more smiles,
+                    love, happiness and unforgettable moments.
+                </p>
 
-                <div id="loveLetter" class="love-letter hidden">
+                <h3>Happy New Year 2027! 💕</h3>
 
-                    <div class="letter-top">To My Cutie ❤️</div>
+                <p>With lots of love ❤️</p>
 
-                    <p>
-                        My Love,
-                    </p>
-
-                    <p>
-                        As we welcome 2027, I just want to tell you
-                        how much you mean to me.
-                    </p>
-
-                    <p>
-                        You make my life beautiful. Your presence brings
-                        happiness to my days, and every little moment
-                        with you becomes a precious memory.
-                    </p>
-
-                    <p>
-                        I want to make many more memories with you,
-                        laugh with you, support you, and share every
-                        beautiful moment together.
-                    </p>
-
-                    <p>
-                        No matter what this new year brings, I hope
-                        we keep choosing each other and growing
-                        together.
-                    </p>
-
-                    <p class="letter-ending">
-                        Happy New Year, My Cutie! ❤️
-                    </p>
-
-                    <p class="signature">
-                        Forever yours... 💗
-                    </p>
-
-                </div>
             </div>
-
-            <p class="final-message">
-                Here's to us, our love, and our beautiful memories. ❤️
-            </p>
 
         </div>
-    </section>
+
+        <footer>
+            Made with ❤️ just for you
+        </footer>
+
+    </main>
 
     <script src="script.js"></script>
 </body>
